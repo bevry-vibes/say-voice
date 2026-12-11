@@ -11,6 +11,7 @@ this process is documented in the upstream repo's [local tweaks pattern](https:/
 - https://github.com/bevry-vibes/skills/blob/main/commits.md — **applies**. Conventional Commits, one logical change per commit.
 - https://github.com/bevry-vibes/skills/blob/main/plans.md — **applies**. Plan files live in `.plans/` with a prompt companion.
 - https://github.com/bevry-vibes/skills/blob/main/build.md — **does not apply**. This is a command-line tool with no menu-bar app, login item, or macOS TCC permission.
+- https://github.com/bevry-vibes/skills/blob/main/automate.md — **does not apply.** This CLI requests no automation permissions. Other projects use it for the voice cue.
 
 ## project rules
 
