@@ -53,6 +53,8 @@ public final class VoiceSpeaker {
 
         let lock = NSLock()
         var finished = false
+        var receivedAudio = false
+        var lastBufferDate = Date()
         var audioFile: AVAudioFile?
         let synthesizer = AVSpeechSynthesizer()
         let utterance = AVSpeechUtterance(string: text)
@@ -68,6 +70,8 @@ public final class VoiceSpeaker {
                 finished = true
                 return
             }
+            receivedAudio = true
+            lastBufferDate = Date()
             if audioFile == nil {
                 audioFile = try? AVAudioFile(
                     forWriting: output,
@@ -77,12 +81,16 @@ public final class VoiceSpeaker {
             try? audioFile?.write(from: pcm)
         }
 
+        // macOS 27.3 can stop delivering buffers without the final zero-frame buffer.
+        // After audio has arrived, a quiet gap of one second ends the utterance.
+        let idleFinish: TimeInterval = 1.0
         let deadline = Date().addingTimeInterval(timeout)
         while true {
             lock.lock()
             let done = finished
+            let idle = receivedAudio && Date().timeIntervalSince(lastBufferDate) >= idleFinish
             lock.unlock()
-            if done { break }
+            if done || idle { break }
             if Date() >= deadline {
                 throw SpeechError.timedOut
             }
