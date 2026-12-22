@@ -66,3 +66,6 @@ docs/
 DerivedData/
 *.xcodeproj
 .DS_Store
+# Documentation is tracked in this project
+!docs/
+!docs/**
